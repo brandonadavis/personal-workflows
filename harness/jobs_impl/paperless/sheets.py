@@ -41,21 +41,23 @@ def append_receipt_row(
     category: str | None,
     card_last_four: str | None,
     amount: float | None,
+    document_id: int,
 ) -> None:
-    """Append one receipt row: date, store, category, card last four, amount."""
+    """Append one receipt row: date, store, category, card last four, amount, paperless id."""
     settings = get_settings()
     spreadsheet_id = settings.google_sheets_spreadsheet_id.strip()
     if not spreadsheet_id:
         return
 
     worksheet = settings.google_sheets_worksheet_name.strip() or "Receipts"
-    range_name = f"{worksheet}!A:E"
+    range_name = f"{worksheet}!A:F"
     row = [
         receipt_date or "",
         store or "",
         category or "",
         card_last_four or "",
         amount if amount is not None else "",
+        document_id,
     ]
 
     (

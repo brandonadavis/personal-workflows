@@ -249,4 +249,5 @@ def test_process_receipt_extracts_and_patches(dbos_app, receipt_mocks):
         category="Food & Drink",
         card_last_four="4242",
         amount=5.47,
+        document_id=42,
     )

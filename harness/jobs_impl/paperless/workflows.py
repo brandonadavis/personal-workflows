@@ -85,6 +85,7 @@ def process_receipt(document_id: int, *, force: bool = False) -> ProcessReceiptR
         category=category_label,
         card_last_four=normalize_card_last_four(result.card_last_four),
         amount=result.dollar_amount,
+        document_id=document_id,
     )
 
     return ProcessReceiptResult(
