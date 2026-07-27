@@ -15,3 +15,5 @@ data/
 *.sqlite
 
 planning/
+
+service-account.json
