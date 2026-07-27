@@ -3,11 +3,11 @@
 from __future__ import annotations
 
 import os
+from typing import Any
 
 from dbos import DBOS
 from google.oauth2 import service_account
 from googleapiclient.discovery import build
-from googleapiclient.discovery import Resource
 
 from harness.config import get_settings
 
@@ -16,7 +16,8 @@ SCOPES = ["https://www.googleapis.com/auth/spreadsheets"]
 
 def _credentials_path() -> str:
     settings = get_settings()
-    path = (settings.google_application_credentials or os.environ.get("GOOGLE_APPLICATION_CREDENTIALS") or "").strip()
+    env_path = os.environ.get("GOOGLE_APPLICATION_CREDENTIALS")
+    path = (settings.google_application_credentials or env_path or "").strip()
     if not path:
         raise RuntimeError(
             "[sheets] GOOGLE_APPLICATION_CREDENTIALS is not configured "
@@ -25,7 +26,7 @@ def _credentials_path() -> str:
     return path
 
 
-def _sheets_service() -> Resource:
+def _sheets_service() -> Any:
     credentials = service_account.Credentials.from_service_account_file(
         _credentials_path(),
         scopes=SCOPES,
