@@ -36,6 +36,8 @@ def build_dbos() -> DBOS:
     config: DBOSConfig = {
         "name": settings.dbos_app_name,
         "system_database_url": settings.dbos_system_database_url,
+        "enable_otlp": True,
+        "otel_attribute_format": "semconv",
     }
     _dbos = DBOS(config=config)
 

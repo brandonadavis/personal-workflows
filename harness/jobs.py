@@ -31,6 +31,16 @@ def enqueue(
     **kwargs: Any,
 ) -> WorkflowHandle[Any]:
     """Enqueue ``workflow`` on the jobs queue. ``dedup_key`` becomes the workflow ID."""
+    DBOS.logger.info(
+        "enqueue workflow",
+        extra={
+            "workflow": workflow.__name__,
+            "queue": JOBS_QUEUE,
+            "dedup_key": dedup_key,
+            "workflow_args": args,
+            "workflow_kwargs": kwargs,
+        },
+    )
     if dedup_key is not None:
         with SetWorkflowID(dedup_key):
             return DBOS.enqueue_workflow(JOBS_QUEUE, workflow, *args, **kwargs)
