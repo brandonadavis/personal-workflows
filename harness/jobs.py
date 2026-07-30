@@ -34,7 +34,7 @@ def enqueue(
     DBOS.logger.info(
         "enqueue workflow",
         extra={
-            "workflow": workflow.__name__,
+            "workflow": getattr(workflow, "__name__", repr(workflow)),
             "queue": JOBS_QUEUE,
             "dedup_key": dedup_key,
             "workflow_args": args,
